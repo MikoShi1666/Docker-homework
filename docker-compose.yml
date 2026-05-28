@@ -1,0 +1,23 @@
+services:
+  my-app:
+    build: ./app1
+    ports:
+      - "8098:5000"
+    networks:
+      - app-network
+  nginx:
+    image: nginx:alpine
+    ports:
+      - "80:80"
+    networks:
+      - app-network
+
+  client:
+    build: ./client
+    depends_on:
+      - my-app
+    networks:
+      - app-network
+networks:
+  app-network:
+    driver: bridge
